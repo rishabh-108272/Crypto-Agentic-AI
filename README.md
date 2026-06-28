@@ -28,7 +28,7 @@ graph TD
     B --> G[FeedbackAgent]
 
     C -->|Query Event Odds| H[Polymarket & Kalshi APIs]
-    D -->|Fetch 1000 candles| I[Apify / Binance API]
+    D -->|Fetch 1000 candles| I[Apify]
     E -->|Normalized Forecast| J[Kronos Model / OpenRouter]
     F -->|Position Sizing| K[Kelly Criterion Math]
     G -->|Resolve & Adapt Multiplier| L[(SQLite Database)]
@@ -40,7 +40,7 @@ graph TD
 
 The system features 5 distinct agents structured using the **Hermes Agent** philosophy:
 1. **SearchAgent**: Queries the Polymarket Gamma API and Kalshi Markets API. It extracts current contract prices, representing the "crowd wisdom" implied probability of an UP/DOWN movement.
-2. **DataCollectionAgent**: Fetches the last 1000 candles (OHLCV). It supports `apify-client` for scraping and falls back to keyless Binance REST endpoints. It computes technical indicators (EMA, RSI, MACD, volatility).
+2. **DataCollectionAgent**: Fetches the last 1000 candles (OHLCV). It supports `apify-client` for scraping. It computes technical indicators (EMA, RSI, MACD, volatility).
 3. **PredictionAgent (Kronos)**: Handles data z-score normalization on the lookback window. If enabled, it runs PyTorch inference on the Kronos model. By default, it operates in AI-Assisted Mode, sending normalized candle structures to OpenRouter for zero-shot time-series forecasting.
 4. **RiskManagementAgent**: Uses the prediction confidence $p$ and market contract price to compute the Kelly Criterion fraction. It applies capital safety controls like a Quarter-Kelly multiplier and maximum position limits.
 5. **FeedbackAgent**: Performs performance evaluation. It matches past predictions with realized candle closes, calculates accuracy, Brier scores, and PnL. It implements self-evolution by dynamically scaling down risk parameters if recent accuracy degrades.
@@ -55,8 +55,8 @@ The system features 5 distinct agents structured using the **Hermes Agent** phil
 
 ### 1. Clone the repository
 ```bash
-git clone <repository_url>
-cd "Crypto AI Research Assistant"
+git clone https://github.com/rishabh-108272/Crypto-Agentic-AI.git
+cd "Crypto-Agentic-AI"
 ```
 
 ### 2. Set up virtual environment
