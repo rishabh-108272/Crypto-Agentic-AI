@@ -80,9 +80,9 @@ cp .env.example .env
 ```
 Ensure you add:
 - `OPENROUTER_API_KEY`: Key from OpenRouter to enable LLM forecasting.
-- `APIFY_API_TOKEN`: Key from Apify to run actors. If left blank, the system automatically falls back to the public Binance API.
+- `APIFY_API_TOKEN`: Key from Apify to run actors. If left blank, the system will throw error and will stop the pipeline.
 
-### 5. Seed the Database (Optional)
+### 5. Seed the Database
 To test metrics and feedback loops immediately with dummy historical trades:
 ```bash
 python scripts/seed_db.py
