@@ -15,7 +15,7 @@ class Orchestrator:
     """
     Coordinates the execution of all Hermes Agents sequentially:
     1. Search prediction markets (Polymarket, Kalshi)
-    2. Fetch historical candle data & indicators (Apify / Binance API)
+    2. Fetch historical candle data & indicators (Apify)
     3. Predict direction and probability (Kronos Predictor)
     4. Size the trade (Kelly Criterion risk agent)
     5. Resolve past predictions & evaluate model performance (Feedback Loop)
